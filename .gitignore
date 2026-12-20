@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+ewelink_token.json
+plates.txt
+logs/
+DVR/
+debug_*.jpg
+image*.png
+screenshot-*.png
+*.ipynb
+*.pt
+.env
