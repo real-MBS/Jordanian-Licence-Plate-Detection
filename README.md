@@ -2,6 +2,10 @@
 
 Reads Jordanian license plates from a camera and opens a garage door when the plate is on an allow-list.
 
+
+https://github.com/user-attachments/assets/ed0a4559-6ec3-4e46-a649-dbf82f988c56
+
+
 **Pipeline:** camera frame → YOLO plate detector → crop → EasyOCR (digits only) → vote across frames → match against `plates.txt` → pulse a Sonoff MINI-D relay through the eWeLink cloud API.
 
 > **Safety:** this controls a physical door. Keep the opener's own safety sensors working, wire the relay across the opener's push-button terminals (dry contact, never mains), and always test in dry-run mode first. Plates are public, so a photo of an allowed plate could fool the system.
