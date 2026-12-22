@@ -1,1 +1,4 @@
-ultralytics easyocr opencv-python requests
+ultralytics
+easyocr
+opencv-python
+requests
