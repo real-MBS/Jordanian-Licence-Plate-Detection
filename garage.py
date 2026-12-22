@@ -23,7 +23,7 @@ from ultralytics import YOLO
 # ---------------- settings ----------------
 WEIGHTS = "weights/best.pt"
 PLATES_FILE = "plates.txt"
-DET_CONF = 0.25            # YOLO confidence needed to consider a plate
+DET_CONF = 0.3            # YOLO confidence needed to consider a plate
 OCR_CONF = 0.4            # min average OCR confidence to count a read
 MIN_PLATE_W = 120         # plate box width in pixels; ignores cars far away
 PROCESS_EVERY = 3         # run detection on every Nth frame
