@@ -23,7 +23,7 @@ from ultralytics import YOLO
 # ---------------- settings ----------------
 WEIGHTS = "weights/best.pt"
 PLATES_FILE = "plates.txt"
-DET_CONF = 0.5            # YOLO confidence needed to consider a plate
+DET_CONF = 0.25            # YOLO confidence needed to consider a plate
 OCR_CONF = 0.4            # min average OCR confidence to count a read
 MIN_PLATE_W = 120         # plate box width in pixels; ignores cars far away
 PROCESS_EVERY = 3         # run detection on every Nth frame
@@ -31,7 +31,7 @@ VOTE_WINDOW = 5           # look at the last N reads...
 VOTE_NEEDED = 3           # ...and require this many identical ones
 COOLDOWN_S = 60           # seconds to ignore everything after a trigger
 # ALLOWLIST = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ
-ALLOWLIST = "0123456789"  # EasyOCR allowlist for plate chars
+ALLOWLIST = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"  # EasyOCR allowlist for plate chars
 LOG_DIR = "logs"
 
 # Common OCR confusions, applied to both the DB and the reads so they compare equal.
@@ -231,7 +231,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
 
     model = YOLO(WEIGHTS)
-    reader = easyocr.Reader(["en"], gpu=False)
+    reader = easyocr.Reader(["en"], gpu=True)
     db = load_db()
 
     if a.image:
